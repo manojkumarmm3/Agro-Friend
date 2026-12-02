@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173d2b">
+<meta name="description" content="Agro Friend is a farmer-focused static website with live no-key weather forecasts, weather-based guidance and local farm management tools.">
+<title>Agro Friend — Smart Farming Companion</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brandmark">🌱</span><div><strong>Agro Friend</strong><small>Smart Farming Companion</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="farms"><span class="ico">🌾</span>My Farms</button>
+    <button data-page="weather"><span class="ico">🌦️</span>Weather & Advisory</button>
+    <button data-page="market"><span class="ico">📈</span>Market Prices</button>
+    <button data-page="marketplace"><span class="ico">🧺</span>Sell / Buy Crops</button>
+    <button data-page="cropdoctor"><span class="ico">🩺</span>Crop Health Log</button>
+    <button data-page="assistant"><span class="ico">✦</span>Farm Help Assistant</button>
+    <div class="navlabel">FARM MANAGEMENT</div>
+    <button data-page="tasks"><span class="ico">✓</span>Crop Calendar & Tasks</button>
+    <button data-page="expenses"><span class="ico">₹</span>Expenses & Profit</button>
+    <button data-page="schemes"><span class="ico">🏛️</span>Government Support</button>
+    <div class="navlabel">LOCAL DATA</div>
+    <button data-page="connections"><span class="ico">⌘</span>Data & Backup</button>
+  </nav>
+  <div class="sidebottom"><b>Agro Friend</b><br>Live weather. Your farm records. Practical guidance.<br><span style="opacity:.7">Static website · Records stay on this device.</span></div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="mobilemenu" id="mobileMenu" aria-label="Open menu">☰</button>
+    <div class="crumb">Workspace / <b id="crumbName">Dashboard</b></div>
+    <div class="topright">
+      <span class="statuspill"><i class="dot" id="headerWeatherDot"></i><span id="weatherConnection">Weather not loaded</span></span>
+      <button class="userpill" id="authButton">Set up profile</button>
+      <button class="avatar" id="profileButton" title="Profile">AF</button>
+    </div>
+  </header>
+  <main class="content">
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero"><div class="hero-text"><small>FARMING, WITH BETTER INFORMATION</small><h2>Make every farming decision count.</h2><p>Agro Friend brings your farm records, location-based weather, practical field guidance and market information together. Start by adding your farm or setting a weather location.</p><button class="btn" data-go="farms">＋ Add your farm</button></div><div class="hero-art">🌿</div></div>
+      <div class="local-note"><b>Static GitHub Pages edition:</b> live weather works without an API key. Your farm records are saved on this device only. No fake market prices, AI diagnoses or shared listings are generated.</div>
+      <div class="grid stats">
+        <article class="stat"><div class="stat-icon">🌾</div><div><small>Registered farms</small><strong id="statFarms">—</strong><em>Local records</em></div></article>
+        <article class="stat"><div class="stat-icon">📐</div><div><small>Total farm area</small><strong id="statArea">—</strong><em>Acres recorded</em></div></article>
+        <article class="stat"><div class="stat-icon">☑</div><div><small>Pending tasks</small><strong id="statTasks">—</strong><em>Your task list</em></div></article>
+        <article class="stat"><div class="stat-icon">₹</div><div><small>Recorded expenses</small><strong id="statExpenses">—</strong><em>Local records</em></div></article>
+      </div>
+      <div class="grid two-col">
+        <article class="card"><div class="cardhead"><h3>Farm weather</h3><button class="btn outline" data-go="weather">Open weather ↗</button></div><div id="dashboardWeather" class="empty"><b>No weather location selected</b>Search for your village or use your device location to load an actual forecast. No location is assumed.</div></article>
+        <article class="card"><div class="cardhead"><h3>Your farm profile</h3><button class="btn outline" data-go="farms">Manage farms</button></div><div id="dashboardFarm" class="empty"><b>No farm registered yet</b>Add your crop and growing stage to receive relevant farm planning guidance.</div></article>
+      </div>
+      <div class="grid two-col" style="margin-top:15px">
+        <article class="card"><div class="cardhead"><h3>Weather-based field guidance</h3><span class="badge">Rule-based</span></div><div id="dashboardAdvice" class="empty"><b>Waiting for a weather location</b>Recommendations will be generated from retrieved forecast data, not pre-filled examples.</div></article>
+        <article class="card"><div class="cardhead"><h3>Upcoming farm tasks</h3><button class="btn outline" data-go="tasks">View tasks</button></div><div id="dashboardTasks" class="empty"><b>No tasks recorded</b>Create your first farm activity reminder.</div></article>
+      </div>
+    </section>
+
+    <!-- FARMS -->
+    <section class="page" id="page-farms">
+      <div class="pagehead"><div><div class="eyebrow">Your farm records</div><h1>My Farms</h1><p>Register each field separately. Weather guidance uses the farm location, crop and growth stage when provided.</p></div></div>
+      <div class="grid two-col">
+        <article class="card"><div class="cardhead"><h3>Register a farm</h3><span class="badge">Saved on this device</span></div><form id="farmForm" class="formgrid">
+          <div class="field"><label>Farm name *</label><input name="farm_name" required maxlength="100" placeholder="e.g. North Field"></div>
+          <div class="field"><label>Crop *</label><input name="crop" required maxlength="100" placeholder="e.g. Tomato"></div>
+          <div class="field"><label>Village *</label><input name="village" required maxlength="100"></div>
+          <div class="field"><label>District *</label><input name="district" required maxlength="100"></div>
+          <div class="field"><label>State *</label><input name="state" value="Karnataka" required maxlength="100"></div>
+          <div class="field"><label>Land area (acres)</label><input name="land_acres" type="number" min="0.01" step="0.01" placeholder="Enter actual area"></div>
+          <div class="field"><label>Crop variety</label><input name="variety" maxlength="100" placeholder="Optional"></div>
+          <div class="field"><label>Growth stage</label><select name="growth_stage"><option value="">Select stage</option><option>Land preparation</option><option>Sowing / Nursery</option><option>Vegetative</option><option>Flowering</option><option>Fruiting / Grain filling</option><option>Harvest ready</option><option>Post-harvest</option></select></div>
+          <div class="field"><label>Sowing / planting date</label><input name="sowing_date" type="date"></div>
+          <div class="field"><label>Soil type</label><select name="soil_type"><option value="">Not specified</option><option>Red soil</option><option>Black soil</option><option>Red loamy soil</option><option>Alluvial soil</option><option>Sandy soil</option><option>Clay soil</option><option>Other / Not sure</option></select></div>
+          <div class="field"><label>Irrigation method</label><select name="irrigation"><option value="">Not specified</option><option>Rainfed</option><option>Drip</option><option>Sprinkler</option><option>Flood / Furrow</option><option>Other</option></select></div>
+          <div class="field"><label>Village latitude (optional)</label><input name="latitude" type="number" step="any" placeholder="Use location button"></div>
+          <div class="field"><label>Village longitude (optional)</label><input name="longitude" type="number" step="any" placeholder="Use location button"></div>
+          <div class="field full"><label>Notes</label><textarea name="notes" placeholder="Any details about this field"></textarea></div>
+          <div class="full actions"><button class="btn" type="submit">Save farm</button><button class="btn outline" type="button" id="farmGeo">Use current location</button></div>
+        </form><p class="info" id="farmFormNote">Farm details are stored in this browser. Add a local profile if you want your name attached to crop listings.</p></article>
+        <article class="card"><div class="cardhead"><h3>Registered farms</h3><span class="muted" id="farmCount">0 records</span></div><div id="farmList" class="empty"><b>No farms saved</b>Your records will appear here after you add a farm.</div></article>
+      </div>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="page" id="page-weather">
+      <div class="pagehead"><div><div class="eyebrow">Location-based forecast</div><h1>Weather & Farm Advisory</h1><p>Forecast data is fetched from Open-Meteo. It is model-based weather information, not a measurement from a sensor installed in your field.</p></div><button class="btn outline" id="refreshWeather">↻ Refresh forecast</button></div>
+      <article class="card" style="margin-bottom:14px"><div class="toolbar" style="margin:0"><div class="field" style="flex:1;min-width:220px"><label>Search your farm / village</label><input id="weatherSearch" placeholder="Enter village, town or district" autocomplete="off"></div><button class="btn" id="searchLocation" style="align-self:end">Search location</button><button class="btn outline" id="useLocation" style="align-self:end">◎ Use my location</button><div class="field" style="min-width:170px"><label>Saved farm</label><select id="weatherFarmSelect"><option value="">Choose a saved farm</option></select></div><button class="btn light" id="useFarmWeather" style="align-self:end">Use farm</button></div><div id="placeResults" class="place-results"></div><div class="statusline" style="margin-top:9px"><i class="dot" id="weatherDot"></i><span id="weatherStatus">No location selected</span></div></article>
+      <div id="weatherContent" class="hidden">
+        <div class="grid two-col">
+          <article class="card"><div class="cardhead"><div><h3 id="weatherLocationTitle">—</h3><div class="source" id="weatherUpdated">—</div></div><span class="badge">Forecast model</span></div><div class="weatherbox"><div><h2 id="weatherTemp">—</h2><p id="weatherDesc">—</p><p id="weatherFeels">Feels like —</p></div><div class="sun" id="weatherIcon">🌤️</div></div><div class="minirow"><div>Humidity<b id="weatherHumidity">—</b></div><div>Wind<b id="weatherWind">—</b></div><div>Precipitation<b id="weatherPrecip">—</b></div><div>Pressure<b id="weatherPressure">—</b></div></div></article>
+          <article class="card"><div class="cardhead"><h3>Official weather warnings</h3><span class="badge gold">IMD portal</span></div><div id="imdWarnings" class="empty"><b>Check the official IMD bulletin</b>Agro Friend's static version does not proxy district-warning feeds. Open IMD to verify official warnings for your district.</div><p class="source">Official source: <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">India Meteorological Department</a>. Always check official warnings before weather-sensitive work.</p></article>
+        </div>
+        <article class="card" style="margin-top:14px"><div class="cardhead"><h3>7-day forecast</h3><span class="muted">Daily outlook</span></div><div id="forecastGrid" class="forecastgrid"></div></article>
+        <article class="card" style="margin-top:14px"><div class="cardhead"><h3>Next 24 hours</h3><span class="muted">Hourly forecast</span></div><div id="hourlyGrid" class="hourly"></div></article>
+        <article class="card" style="margin-top:14px"><div class="cardhead"><h3>What should you consider doing?</h3><span class="badge">Weather-rule guidance</span></div><div id="weatherRecommendations" class="recommendations"></div><p class="info" style="margin-top:12px">These are general planning prompts generated from the retrieved forecast. They are not an official crop-specific agromet bulletin. Confirm local decisions with the district IMD bulletin, crop-specific university/KVK guidance, field conditions and product labels.</p></article>
+        <div class="source" style="margin-top:9px">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · CC BY 4.0 attribution. Forecast availability and update timing depend on the provider.</div>
+      </div>
+    </section>
+
+
+    <!-- MARKET -->
+    <section class="page" id="page-market">
+      <div class="pagehead"><div><div class="eyebrow">Market research and your observations</div><h1>Market Prices</h1><p>Agro Friend does not invent mandi prices. Open official market portals for published rates, and save actual quotes you personally receive to compare them here.</p></div></div>
+      <div class="local-note"><b>Important:</b> This static GitHub Pages edition cannot safely call every official market-data service directly. No API key is used here, and no sample prices are shown. Prices you record below are your own observations, not government-verified data.</div>
+      <div class="grid two-col">
+        <article class="card"><div class="cardhead"><h3>Official market sources</h3><span class="badge">External official portals</span></div>
+          <p class="info">Check the current commodity, variety, market, date and unit before comparing offers.</p>
+          <div class="list">
+            <div class="listitem"><div><b>AGMARKNET</b><div class="muted">Government agricultural market information</div></div><a class="btn outline" href="https://agmarknet.gov.in/" target="_blank" rel="noopener">Open ↗</a></div>
+            <div class="listitem"><div><b>e-NAM</b><div class="muted">National Agriculture Market</div></div><a class="btn outline" href="https://enam.gov.in/web/" target="_blank" rel="noopener">Open ↗</a></div>
+            <div class="listitem"><div><b>data.gov.in – AGMARKNET dataset</b><div class="muted">Official dataset and API access information</div></div><a class="btn outline" href="https://data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070" target="_blank" rel="noopener">Open ↗</a></div>
+          </div>
+        </article>
+        <article class="card"><div class="cardhead"><h3>Record a price or buyer offer</h3><span class="badge">Your observation</span></div>
+          <form id="marketForm" class="formgrid">
+            <div class="field"><label>Commodity *</label><input name="commodity" required placeholder="e.g. Tomato"></div>
+            <div class="field"><label>Price (₹ per quintal) *</label><input name="price" type="number" min="0.01" step="0.01" required></div>
+            <div class="field"><label>Market / buyer *</label><input name="market" required placeholder="Market name or buyer"></div>
+            <div class="field"><label>District</label><input name="district" placeholder="District"></div>
+            <div class="field"><label>Date observed *</label><input name="quote_date" type="date" required></div>
+            <div class="field"><label>Source / notes</label><input name="source" placeholder="e.g. market board, phone offer"></div>
+            <div class="full"><button class="btn" type="submit">Save observed price</button></div>
+          </form>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px"><div class="cardhead"><h3>Your recorded prices</h3><span class="muted">Only entries you add</span></div><div id="marketQuotes" class="empty"><b>No price observations saved</b>Record an actual market-board price or buyer offer to build your own comparison history.</div></article>
+    </section>
+
+    <!-- MARKETPLACE -->
+    <section class="page" id="page-marketplace">
+      <div class="pagehead"><div><div class="eyebrow">Local listings and direct contact</div><h1>Sell / Buy Crops</h1><p>Create listings from this browser and contact sellers directly. Important: GitHub Pages has no shared database, so each visitor sees only listings stored on their own device.</p></div></div>
+      <div class="grid two-col">
+        <article class="card"><div class="cardhead"><h3>Publish your harvest</h3><span class="badge">Local farmer profile</span></div><form id="listingForm" class="formgrid">
+          <div class="field"><label>Crop *</label><input name="crop" required placeholder="e.g. Tomato"></div><div class="field"><label>Variety / grade</label><input name="variety"></div>
+          <div class="field"><label>Quantity *</label><input name="quantity" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Unit *</label><select name="unit"><option value="quintal">Quintal</option><option value="kg">Kilogram</option><option value="tonne">Tonne</option><option value="bag">Bag</option></select></div>
+          <div class="field"><label>Expected price per unit (₹) *</label><input name="price_per_unit" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Available from</label><input name="available_date" type="date"></div>
+          <div class="field"><label>Village / pickup point *</label><input name="location" required></div><div class="field"><label>District *</label><input name="district" required></div>
+          <div class="field"><label>State *</label><input name="state" value="Karnataka" required></div><div class="field"><label>Additional details</label><input name="notes" placeholder="Harvest, quality, pickup details"></div>
+          <div class="full"><button type="submit" class="btn">Publish crop listing</button></div>
+        </form><p class="info">Do not post Aadhaar numbers, bank details or OTPs. The platform currently connects buyers and sellers through enquiries; payment and logistics are not integrated.</p></article>
+        <article class="card"><div class="cardhead"><h3>Find available crops</h3><span class="muted">Registered listings only</span></div><form id="listingSearch" class="formgrid"><div class="field"><label>Crop</label><input name="crop" placeholder="Any crop"></div><div class="field"><label>District</label><input name="district" placeholder="Any district"></div><div class="field"><label>State</label><input name="state" placeholder="Any state"></div><div class="field" style="align-self:end"><button type="submit" class="btn outline">Filter listings</button></div></form><div id="myListingBox" class="info" style="margin-top:14px">Set up a local profile with your name and contact number before publishing a crop listing. Listings remain on this device until you share them.</div></article>
+      </div>
+      <article class="card" style="margin-top:14px"><div class="cardhead"><h3>Available crop listings</h3><button class="btn outline" id="refreshListings">↻ Refresh</button></div><div id="listingResults" class="empty"><b>No listings available yet</b>No listings have been added in this browser yet. Add a real listing to get started.</div></article>
+    </section>
+
+
+    <!-- CROP HEALTH LOG -->
+    <section class="page" id="page-cropdoctor">
+      <div class="pagehead"><div><div class="eyebrow">Field observations</div><h1>Crop Health Log</h1><p>Save crop photographs and symptom observations. This no-key static version does not run an AI disease classifier or claim to diagnose from pixels.</p></div></div>
+      <div class="local-note"><b>What this tool does:</b> it keeps your crop-health notes on this device and provides cautious next-step prompts based on the symptoms you describe. The photograph is stored with your note; it is not analysed by an AI model.</div>
+      <div class="grid two-col"><article class="card"><div class="cardhead"><h3>Record a crop observation</h3><span class="badge">Local health log</span></div><form id="diagnoseForm">
+        <div class="field"><label>Crop name *</label><input name="crop" required placeholder="e.g. Tomato, chilli, ragi"></div>
+        <div class="field" style="margin-top:12px"><label>Plant part affected</label><select name="plant_part"><option>Leaf</option><option>Stem</option><option>Fruit</option><option>Root</option><option>Whole plant</option><option>Other</option></select></div>
+        <div class="field" style="margin-top:12px"><label>Symptoms you can see *</label><textarea name="symptoms" required placeholder="Describe colour changes, spots, wilting, holes, powder, when it began and how many plants are affected."></textarea></div>
+        <div class="upload" style="margin-top:12px"><div style="font-size:30px">📷</div><b style="display:block;color:var(--forest);font-size:12px;margin:7px">Attach a crop photograph (optional)</b><span class="muted">JPG, PNG or WEBP · Compressed for browser storage</span><input id="cropImage" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;margin:12px auto"><img id="cropPreview" class="preview" alt="Selected crop photo"></div>
+        <button class="btn" type="submit" style="margin-top:13px">Save observation and view next steps</button>
+      </form><div id="diagnoseResult" class="result"></div></article>
+      <article class="card"><div class="cardhead"><h3>What to do before treatment</h3></div><ol class="info" style="padding-left:18px;line-height:2"><li>Photograph affected and healthy plants in natural light.</li><li>Check the underside of leaves and the growing tips.</li><li>Note when the symptoms started and whether they are spreading.</li><li>Check soil moisture and recent irrigation or rainfall.</li><li>Keep a sample or clear photographs for a local KVK or agriculture officer.</li></ol><div class="alert"><span class="aico">⚠️</span><span>Do not apply pesticides or mix chemicals based only on a symptom description. Confirm the cause with a qualified local adviser and follow product labels.</span></div><p class="info" style="margin-top:12px">Your saved observations appear below. No diagnosis is presented as confirmed.</p></article></div>
+      <article class="card" style="margin-top:14px"><div class="cardhead"><h3>Saved crop observations</h3><span class="muted">Stored in this browser</span></div><div id="cropHistory" class="empty"><b>No crop observations yet</b>Save an observation to create your field history.</div></article>
+    </section>
+
+
+    <!-- FARM HELP -->
+    <section class="page" id="page-assistant">
+      <div class="pagehead"><div><div class="eyebrow">Practical farming help</div><h1>Farm Help Assistant</h1><p>A transparent, rule-based helper using your saved farm details and retrieved weather. It is not a generative AI chatbot and does not make up live prices or expert diagnoses.</p></div></div>
+      <div class="grid two-col"><article class="card"><div class="cardhead"><h3>Ask Agro Friend</h3><div class="actions"><button class="btn outline" id="speakToggle">🔊 Speak replies: off</button><button class="btn outline" id="clearChat">Clear chat</button></div></div><div class="chatbox"><div class="chatmessages" id="chatMessages"><div class="empty" style="border:0"><b>Ask a practical farming question</b>For example: weather precautions, irrigation planning, crop symptoms, market price sources or farm expenses.</div></div><div class="chatinput"><input id="chatInput" placeholder="Ask about your crop, weather or farm…"><button class="voicebtn" id="voiceButton" title="Voice input">🎙️</button><button class="btn" id="sendChat">Ask</button></div></div><div class="info" id="assistantStatus" style="margin-top:10px">Guided responses are generated from local rules and the weather data you load. No AI service or key is used.</div></article>
+      <article class="card"><div class="cardhead"><h3>Quick questions</h3></div><div class="list"><div class="listitem"><span>What should I do before forecast rain?</span><button class="btn outline prompt" data-prompt="What should I do before forecast rain?">Ask</button></div><div class="listitem"><span>How should I decide when to irrigate?</span><button class="btn outline prompt" data-prompt="How should I decide when to irrigate?">Ask</button></div><div class="listitem"><span>What should I check when leaves turn yellow?</span><button class="btn outline prompt" data-prompt="What should I check when leaves turn yellow?">Ask</button></div><div class="listitem"><span>How do I calculate my farm return?</span><button class="btn outline prompt" data-prompt="How do I calculate my farm return?">Ask</button></div></div><p class="info" style="margin-top:13px">Use these answers as starting points. For crop-specific recommendations, consult your local Krishi Vigyan Kendra (KVK) or agricultural officer.</p></article></div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="page-tasks">
+      <div class="pagehead"><div><div class="eyebrow">Plan farm activities</div><h1>Crop Calendar & Tasks</h1><p>Create your own reminders for planting, irrigation checks, crop inspection, harvesting and other farm work.</p></div></div>
+      <div class="grid two-col"><article class="card"><div class="cardhead"><h3>Add farm task</h3></div><form id="taskForm" class="formgrid"><div class="field full"><label>Task title *</label><input name="title" required placeholder="e.g. Inspect drip lines"></div><div class="field"><label>Due date</label><input name="due_date" type="date"></div><div class="field"><label>Related farm</label><select name="farm_id" id="taskFarmSelect"><option value="">No farm selected</option></select></div><div class="field full"><label>Details</label><textarea name="details" placeholder="Notes for this activity"></textarea></div><div class="full"><button class="btn" type="submit">Save task</button></div></form></article><article class="card"><div class="cardhead"><h3>Farm reminders</h3><span class="muted">Your saved tasks</span></div><div id="taskList" class="empty"><b>No tasks yet</b>Your saved reminders will appear here.</div></article></div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section class="page" id="page-expenses">
+      <div class="pagehead"><div><div class="eyebrow">Track actual farm spending</div><h1>Expenses & Profit</h1><p>Record actual cultivation costs and crop-sale revenue. Agro Friend calculates totals and net recorded return from the entries you save.</p></div></div>
+      <div class="grid stats"><article class="stat"><div class="stat-icon">↘</div><div><small>Recorded expenses</small><strong id="expenseTotal">₹0</strong><em>From saved entries</em></div></article><article class="stat"><div class="stat-icon">↗</div><div><small>Recorded revenue</small><strong id="revenueTotal">₹0</strong><em>Crop sales saved</em></div></article><article class="stat"><div class="stat-icon">Σ</div><div><small>Net recorded return</small><strong id="netReturn">₹0</strong><em>Revenue minus expenses</em></div></article><article class="stat"><div class="stat-icon">🧾</div><div><small>Records</small><strong id="expenseCount">0</strong><em>Expenses + sales</em></div></article></div>
+      <div class="grid two-col"><article class="card"><div class="cardhead"><h3>Add an expense</h3></div><form id="expenseForm" class="formgrid"><div class="field"><label>Category *</label><select name="category" required><option value="">Choose category</option><option>Seeds</option><option>Fertilizer</option><option>Pesticides</option><option>Labour</option><option>Irrigation</option><option>Machinery</option><option>Transport</option><option>Land preparation</option><option>Other</option></select></div><div class="field"><label>Amount (₹) *</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Date *</label><input name="expense_date" type="date" required></div><div class="field"><label>Related farm</label><select name="farm_id" id="expenseFarmSelect"><option value="">No farm selected</option></select></div><div class="field full"><label>Description</label><input name="description" maxlength="300" placeholder="What was purchased or paid for?"></div><div class="full"><button class="btn" type="submit">Save expense</button></div></form></article><article class="card"><div class="cardhead"><h3>Expense records</h3></div><div id="expenseList" class="empty"><b>No expenses recorded</b>Your real entries will appear here.</div></article></div>
+      <div class="grid two-col" style="margin-top:14px"><article class="card"><div class="cardhead"><h3>Record a crop sale</h3><span class="badge">Actual revenue</span></div><form id="saleForm" class="formgrid"><div class="field"><label>Crop *</label><input name="crop" required placeholder="e.g. Tomato"></div><div class="field"><label>Quantity *</label><input name="quantity" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Unit *</label><select name="unit"><option value="quintal">Quintal</option><option value="kg">Kilogram</option><option value="tonne">Tonne</option><option value="bag">Bag</option></select></div><div class="field"><label>Sale price per unit (₹) *</label><input name="price_per_unit" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Sale date *</label><input name="sale_date" type="date" required></div><div class="field"><label>Related farm</label><select name="farm_id" id="saleFarmSelect"><option value="">No farm selected</option></select></div><div class="field"><label>Buyer name (optional)</label><input name="buyer_name"></div><div class="field"><label>Notes</label><input name="notes"></div><div class="full"><button class="btn" type="submit">Save crop sale</button></div></form></article><article class="card"><div class="cardhead"><h3>Crop sale records</h3></div><div id="salesList" class="empty"><b>No sales recorded</b>Enter actual crop sales to calculate revenue.</div></article></div>
+      <p class="info" style="margin-top:10px">Net recorded return = sales revenue minus recorded expenses. This is not a complete accounting profit calculation unless you record all costs, income, losses and applicable charges.</p>
+    </section>
+
+    <!-- SCHEMES -->
+    <section class="page" id="page-schemes">
+      <div class="pagehead"><div><div class="eyebrow">Official information only</div><h1>Government Support</h1><p>Open official portals to check current eligibility, application windows and requirements. Agro Friend does not guarantee eligibility or claim that applications are submitted from this website.</p></div></div>
+      <div class="schemegrid">
+        <article class="scheme"><div style="font-size:25px">🌾</div><h4>PM-KISAN</h4><p>Official portal for scheme information, beneficiary status and farmer services. Verify eligibility and current rules on the government site.</p><a class="btn outline" href="https://pmkisan.gov.in/" target="_blank" rel="noopener">Open official portal ↗</a></article>
+        <article class="scheme"><div style="font-size:25px">🛡️</div><h4>Pradhan Mantri Fasal Bima Yojana</h4><p>Crop insurance information, notified crops, area coverage and enrolment details. Conditions and cut-off dates vary.</p><a class="btn outline" href="https://pmfby.gov.in/" target="_blank" rel="noopener">Open official portal ↗</a></article>
+        <article class="scheme"><div style="font-size:25px">🏦</div><h4>Kisan Credit Card</h4><p>Learn about agricultural credit through official banking and government information. Confirm interest, limits and repayment terms with the bank.</p><a class="btn outline" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Check MyScheme ↗</a></article>
+        <article class="scheme"><div style="font-size:25px">🧪</div><h4>Soil Health Card</h4><p>Official information about soil testing and nutrient recommendations. Follow the local laboratory's process and the report for your field.</p><a class="btn outline" href="https://soilhealth.dac.gov.in/" target="_blank" rel="noopener">Open official portal ↗</a></article>
+        <article class="scheme"><div style="font-size:25px">💧</div><h4>PM Krishi Sinchayee Yojana</h4><p>Government programme information related to irrigation and water-use efficiency. Check state implementation and active components.</p><a class="btn outline" href="https://pmksy.gov.in/" target="_blank" rel="noopener">Open official portal ↗</a></article>
+        <article class="scheme"><div style="font-size:25px">🏛️</div><h4>Karnataka Agriculture – Raitamitra</h4><p>Karnataka agriculture department information and farmer services. Confirm that a service or circular is current before applying.</p><a class="btn outline" href="https://raitamitra.karnataka.gov.in/" target="_blank" rel="noopener">Open Karnataka portal ↗</a></article>
+      </div>
+      <article class="card" style="margin-top:14px"><h3 style="font:800 14px Manrope;color:var(--forest);margin:0 0 7px">Need help by phone?</h3><p class="info">Kisan Call Centre: <b>1800-180-1551</b>. Verify service availability and hours on the official Ministry of Agriculture information before relying on it.</p><a class="btn outline" href="https://mkisan.gov.in/" target="_blank" rel="noopener">Open mKisan ↗</a></article>
+    </section>
+
+
+    <!-- DATA & BACKUP -->
+    <section class="page" id="page-connections">
+      <div class="pagehead"><div><div class="eyebrow">Privacy and data management</div><h1>Data & Backup</h1><p>Agro Friend runs as a static website on GitHub Pages. Weather is fetched directly from a public no-key service; your own records remain in this browser.</p></div><button class="btn outline" id="refreshConnections" type="button">↻ Refresh status</button></div>
+      <div class="grid two-col" id="connectionCards"></div>
+      <article class="card" style="margin-top:14px"><div class="cardhead"><h3>Back up your records</h3><span class="badge">Recommended</span></div><p class="info">Farm records, tasks, expenses, sales, price observations, crop-health notes and local listings are saved in this browser's local storage. Export a backup before changing devices or clearing browser data.</p><div class="actions"><button class="btn" id="exportData" type="button">Download data backup (.json)</button><label class="btn outline" for="importData" style="cursor:pointer">Restore backup</label><input id="importData" type="file" accept="application/json,.json" class="hidden"></div><p class="info" id="backupStatus" style="margin-top:10px"></p></article>
+      <article class="card" style="margin-top:14px"><div class="cardhead"><h3>What works without keys?</h3></div><div class="info" style="line-height:1.9"><b>Live weather and location search:</b> Open-Meteo forecast and geocoding are called directly from the browser. No API key is required for its free non-commercial service. Weather is model output, not an on-farm sensor reading. Attribution is provided below weather information. Review the provider's terms before commercial use.<br><b>Farm records, calendar, expenses and notes:</b> Work locally in this browser and save automatically. No online account or server is involved.<br><b>Marketplace:</b> Local listings can be copied or shared manually. GitHub Pages cannot make a shared multi-user marketplace without a backend/database.<br><b>Market prices:</b> Open the official AGMARKNET or e-NAM websites to view current records. This app does not display invented rates or bypass official API access controls.<br><b>Crop Health Log and Farm Help:</b> Local recordkeeping and transparent rule-based guidance only. No image AI or generative AI is claimed.<br><b>IMD warnings:</b> Open the official IMD website. This static version does not proxy the district warning feed.</div></article>
+    </section>
+
+  </main>
+</div>
+</div>
+
+
+<!-- LOCAL PROFILE MODAL -->
+<div class="modalback" id="profileModal"><div class="modal">
+  <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:9px"><span class="badge">Profile on this device</span><button class="btn outline" id="closeProfile" type="button">✕</button></div>
+  <h2>Your Agro Friend profile</h2>
+  <p>This is a local profile, not an online account. Your records stay in this browser and are not sent to a server.</p>
+  <form id="profileForm">
+    <div class="field"><label>Your name *</label><input id="profileName" required maxlength="90" placeholder="Enter your name"></div>
+    <div class="field"><label>Mobile / WhatsApp number</label><input id="profilePhone" type="tel" placeholder="Include country code for WhatsApp, e.g. 91..." maxlength="20"></div>
+    <div class="field"><label>Use Agro Friend as</label><select id="profileRole"><option value="farmer">Farmer</option><option value="buyer">Buyer</option><option value="both">Farmer and buyer</option></select></div>
+    <div class="field"><label>Preferred language</label><select id="profileLanguage"><option value="en">English</option><option value="kn">Kannada</option></select></div>
+    <button class="btn" type="submit" style="width:100%;margin-top:12px">Save local profile</button>
+  </form>
+  <div class="line"></div><button class="btn danger" id="removeProfile" type="button" style="width:100%">Remove profile (keep farm records)</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
