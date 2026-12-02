@@ -1,0 +1,13 @@
+{
+  "name": "agro-friend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agro Friend — Smart Farming Companion with live weather and persistent farm records",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
